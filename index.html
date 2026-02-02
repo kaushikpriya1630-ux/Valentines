@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: 'Inter', sans-serif;
+overflow: hidden;
+}
+
+/* Card */
+.card {
+background: rgba(255,255,255,0.88);
+padding: 50px 45px;
+border-radius: 30px;
+text-align: center;
+box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+animation: fadeIn 1.2s ease;
+max-width: 420px;
+z-index: 2;
+}
+
+h1 {
+font-family: 'Great Vibes', cursive;
+font-size: 3.2rem;
+color: #b11226;
+}
+
+p {
+font-size: 1.05rem;
+color: #5c1a1a;
+}
+
+ul {
+list-style: none;
+padding: 0;
+margin: 25px 0;
+color: #7a1f2b;
+}
+
+ul li {
+margin: 8px 0;
+}
+
+/* Buttons */
+.buttons {
+position: relative;
+height: 70px;
+margin-top: 25px;
+}
+
+button {
+font-size: 1.1rem;
+padding: 14px 34px;
+border-radius: 30px;
+border: none;
+cursor: pointer;
+}
+
+.yes {
+background: #e63946;
+color: white;
+}
+
+.no {
+background: #ffd6da;
+color: #7a1f2b;
+position: absolute;
+}
+
+/* Floating elements */
+.heart, .flower {
+position: absolute;
+animation: float 7s linear infinite;
+opacity: 0.75;
+}
+
+.heart {
+width: 18px;
+height: 18px;
+background: #e63946;
+transform: rotate(45deg);
+}
+
+.heart::before,
+.heart::after {
+content: "";
+width: 18px;
+height: 18px;
+background: #e63946;
+border-radius: 50%;
+position: absolute;
+}
+
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+.flower {
+font-size: 22px;
+}
+
+@keyframes float {
+0% {
+transform: translateY(100vh) translateX(0) rotate(45deg);
+opacity: 0;
+}
+50% { opacity: 0.9; }
+100% {
+transform: translateY(-10vh) translateX(40px) rotate(45deg);
+opacity: 0;
+}
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(25px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.final {
+position: absolute;
+text-align: center;
+animation: fadeIn 1s ease;
+z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+<h1>Will you be my Valentine? 💖</h1>
+<p>Just saying… we’d look really good together 🌹</p>
+
+<ul>
+<li>💘 I’ll always save you the last bite</li>
+<li>🌹 Unlimited affection included</li>
+<li>🍫 Chocolate will be shared (mostly)</li>
+<li>💌 Elite bad jokes guaranteed</li>
+</ul>
+
+<div class="buttons">
+<button class="yes" onclick="yesClicked()">Yes 💖</button>
+<button class="no" id="no" onmouseover="moveNo()">No 🙈</button>
+</div>
+</div>
+
+<!-- Audio -->
+<audio id="song">
+<source src="https://www.dropbox.com/scl/fi/2v0f8k3s3m8l2d8y5p3yo/Until-I-Found-You.mp3?raw=1" type="audio/mpeg">
+</audio>
+
+<script>
+function moveNo() {
+const noBtn = document.getElementById("no");
+const x = Math.random() * 200 - 100;
+const y = Math.random() * 60 - 30;
+noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClicked() {
+document.body.innerHTML = `
+<div class="final">
+<h1 style="font-family:'Great Vibes',cursive; font-size:3.8rem; color:#b11226;">
+Yayyy Gaurav, you are my Valentine 💘
+</h1>
+<p style="font-size:1.2rem; color:#7a1f2b;">
+Do you have a map? Because I keep getting lost in your eyes 😌
+</p>
+</div>
+`;
+
+document.getElementById("song")?.play();
+
+for (let i = 0; i < 90; i++) {
+createFloating("heart");
+createFloating("flower");
+}
+}
+
+function createFloating(type) {
+const el = document.createElement("div");
+el.className = type;
+el.style.left = Math.random() * 100 + "vw";
+el.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+if (type === "flower") {
+el.innerText = "🌸";
+}
+
+document.body.appendChild(el);
+
+setTimeout(() => el.remove(), 9000);
+}
+</script>
+
+</body>
+</html>
